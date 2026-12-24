@@ -1,0 +1,20 @@
+{
+  "name": "@pathguided/decision-requests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A format, checker and notes for agents that need a person to decide something",
+  "homepage": "https://pathguided.com",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": { "decision-request": "./src/cli.mjs" },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./schema": "./schema/decision-request.schema.json"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node demo/run-demo.mjs"
+  },
+  "engines": { "node": ">=22.19.0" },
+  "repository": { "type": "git", "url": "https://github.com/PathGuided/decision-requests.git" }
+}

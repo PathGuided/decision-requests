@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "stop_class": "authority",
+  "authority": "retained-data",
+  "headline": "Keep or delete 1,204 old orders that have no customer?",
+  "subject": "This change makes every order belong to a customer, so support staff can find all of a customer's orders in one place. Three of its four parts are finished.",
+  "situation": "The last part adds a rule that an order must have a customer. The database refused it, because 1,204 orders have none. All of them came from an import in 2023 and total 38,150 dollars. Nothing has been changed or deleted.",
+  "question": "Should the 1,204 orders be kept under a placeholder customer, or deleted?",
+  "why_asked": "Deleting them would destroy financial records, and nothing in the project says whether they still matter.",
+  "recommendation": "Keep them. Attach all 1,204 to one customer named \"Unknown (2023 import)\" and add the rule.",
+  "rationale": "This finishes the change without losing any records. Staff can still find the orders, and they can be deleted later if finance agrees. Deleting now saves nothing that matters.",
+  "alternatives": [
+    { "label": "Keep them under a placeholder customer", "consequence": "The change can finish today. Reports by customer will show one large \"Unknown\" entry.", "reversible": true, "recommended": true },
+    { "label": "Delete them", "consequence": "Reports stay clean. Totals for 2023 fall by 38,150 dollars.", "reversible": false, "recommended": false },
+    { "label": "Leave them alone and apply the rule to new orders only", "consequence": "No old data changes. Staff still cannot find these orders by customer.", "reversible": true, "recommended": false }
+  ],
+  "if_unanswered": "The change stays unfinished. No data is at risk, and other work continues.",
+  "unknowns": ["Whether finance has already reconciled the 2023 import."],
+  "references": [
+    { "label": "Migration that failed", "target": "priv/repo/migrations/20260412_orders_customer_not_null.exs" },
+    { "label": "Branch", "target": "spec-order-ownership at 4be19c07" }
+  ]
+}

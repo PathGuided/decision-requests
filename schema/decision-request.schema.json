@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PathGuided/decision-requests/schema/decision-request.schema.json",
+  "title": "Decision request, version 1",
+  "description": "Shape only. The checker also finds paths, commands, identifiers and credentials in the text, and asks whether the request should be sent.",
+  "type": "object",
+  "required": [
+    "version",
+    "stop_class",
+    "headline",
+    "subject",
+    "situation"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "stop_class": {
+      "enum": [
+        "decision",
+        "authority",
+        "runtime_fault",
+        "stall",
+        "not_actually_stuck"
+      ],
+      "description": "Why the agent stopped."
+    },
+    "authority": {
+      "enum": [
+        "deployment",
+        "publication",
+        "shared-service",
+        "credentials",
+        "paid-service",
+        "retained-data",
+        "operator-instruction",
+        "budget",
+        "merge-protection",
+        "scope",
+        null
+      ],
+      "description": "What the agent cannot give itself."
+    },
+    "headline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90,
+      "description": "The question or the fault in one line."
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200,
+      "description": "What the work is and who it is for."
+    },
+    "situation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "What happened, and what has and has not changed."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200,
+      "description": "One question."
+    },
+    "why_asked": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200,
+      "description": "Why the agent could not settle it."
+    },
+    "recommendation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "What the agent would do."
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "description": "Why that and not the strongest alternative."
+    },
+    "alternatives": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "consequence",
+          "reversible"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "consequence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "reversible": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "null means not known."
+          },
+          "recommended": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "if_unanswered": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "description": "What happens if nobody replies."
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "target"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "The only place for paths, links and identifiers."
+    }
+  },
+  "if": {
+    "properties": {
+      "stop_class": {
+        "enum": [
+          "decision",
+          "authority"
+        ]
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "question",
+      "why_asked",
+      "recommendation",
+      "rationale",
+      "alternatives"
+    ]
+  }
+}
